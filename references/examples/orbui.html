@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Review a rename · Goated Design</title>
+    <link rel="stylesheet" href="studies.css" />
+    <style></style>
+  </head>
+  <body>
+    <header>
+      <a href="../studio.html">← All studies</a
+      ><a href="../guides/orbui.md">Read the guide</a>
+    </header>
+    <main>
+      <h1>Review a rename</h1>
+      <p>
+        Simulate a file edit. Try stopping a scan, retrying a read failure or
+        rejecting the proposal. No files are changed.
+      </p>
+      <section>
+        <strong id="name">IMG_0312.jpg</strong
+        ><label
+          ><input type="checkbox" id="fail" /> Simulate a read error</label
+        >
+        <div role="status" id="state">Ready</div>
+        <div class="row">
+          <button class="primary" id="start">Scan metadata</button
+          ><button hidden id="cancel">Stop</button>
+        </div>
+        <ol id="events"></ol>
+      </section>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      let run = 0,
+        phase = "idle";
+      function update(next, message) {
+        phase = next;
+        el("state").textContent = message;
+        el("events").append(
+          Object.assign(document.createElement("li"), { textContent: message }),
+        );
+        el("fail").disabled = !["idle", "error"].includes(phase);
+        el("start").textContent = {
+          idle: "Scan metadata",
+          read: "Scanning…",
+          review: "Rename file",
+          commit: "Applying…",
+          done: "Reset example",
+          error: "Retry scan",
+        }[phase];
+        el("start").disabled = ["read", "commit"].includes(phase);
+        el("cancel").hidden = !["read", "review"].includes(phase);
+        el("cancel").textContent = phase === "read" ? "Stop" : "Keep original";
+      }
+      el("start").onclick = () => {
+        const id = ++run;
+        if (phase === "done") {
+          el("name").textContent = "IMG_0312.jpg";
+          el("events").replaceChildren();
+          update("idle", "Ready");
+          return;
+        }
+        if (phase === "review") {
+          update("commit", "Applying approved name…");
+          setTimeout(() => {
+            if (id !== run) return;
+            el("name").textContent = "Summit.jpg";
+            update("done", "Rename confirmed");
+          }, 500);
+          return;
+        }
+        update("read", "Scanning one photo…");
+        setTimeout(() => {
+          if (id !== run) return;
+          if (el("fail").checked)
+            update(
+              "error",
+              "Read failed. Clear the simulated error and retry.",
+            );
+          else update("review", "Rename IMG_0312.jpg to Summit.jpg in Prints?");
+        }, 1000);
+      };
+      el("cancel").onclick = () => {
+        run++;
+        update("idle", "Original name retained");
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Browse the edition · Goated Design</title>
+    <link rel="stylesheet" href="studies.css" />
+    <style>
+      #stage {
+        display: grid;
+        place-items: center;
+        perspective: 950px;
+        overflow: hidden;
+        padding: 12px 0;
+        background: #efece3;
+      }
+      .art {
+        grid-area: 1/1;
+        width: 44%;
+        aspect-ratio: 4/5;
+        border: 6px solid white;
+        transition:
+          transform 0.32s ease-out,
+          opacity 0.24s;
+      }
+      output {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../studio.html">← All studies</a
+      ><a href="../guides/originkit.md">Read the guide</a>
+    </header>
+    <main>
+      <h1>Browse the edition</h1>
+      <p>
+        Use the arrows or buttons to select a print. The caption stays still as
+        each piece comes forward.
+      </p>
+      <section>
+        <div id="stage" aria-hidden="true"></div>
+        <output id="caption"></output>
+        <div class="row">
+          <button id="prev">Previous</button><button id="next">Next</button>
+        </div>
+      </section>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const prints = [
+        ["Sunrise", 0],
+        ["Estuary", 60],
+        ["Quarry", 160],
+        ["Grove", 220],
+        ["Reef", 300],
+      ];
+      let selected = 0;
+      const cards = prints.map(([, hue]) => {
+        const card = document.createElement("div");
+        card.className = "art";
+        card.style.filter = "hue-rotate(" + hue + "deg)";
+        el("stage").append(card);
+        return card;
+      });
+      function move(step) {
+        const count = cards.length;
+        selected = (selected + step + count) % count;
+        cards.forEach((card, i) => {
+          const forward = (i - selected + count) % count;
+          const d = forward > count / 2 ? forward - count : forward;
+          card.style.transform =
+            "translateX(" +
+            d * 78 +
+            "%) rotateY(" +
+            -d * 22 +
+            "deg) scale(" +
+            (d ? 0.79 : 1) +
+            ")";
+          card.style.opacity = Math.abs(d) > 1 ? 0 : d ? 0.55 : 1;
+          card.style.zIndex = count - Math.abs(d);
+        });
+        el("caption").textContent =
+          prints[selected][0] + " · " + (selected + 1) + " of " + count;
+      }
+      el("prev").onclick = () => move(-1);
+      el("next").onclick = () => move(1);
+      document.querySelector("section").onkeydown = (e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          move(e.key === "ArrowLeft" ? -1 : 1);
+        }
+      };
+      move(0);
+    </script>
+  </body>
+</html>

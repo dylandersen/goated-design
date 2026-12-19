@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Preview a filter · Goated Design</title>
+    <link rel="stylesheet" href="studies.css" />
+    <style>
+      #track {
+        display: flex;
+        position: relative;
+        width: fit-content;
+        max-width: 100%;
+      }
+      #track button {
+        padding: 0.5em clamp(4px, 2vw, 20px);
+        background: transparent;
+        color: #131313;
+        border: 0;
+        border-radius: 0;
+        border-bottom: 3px solid transparent;
+      }
+      #track button[aria-pressed="true"] {
+        border-color: #073dc1;
+        font-weight: 700;
+      }
+      #ink {
+        position: absolute;
+        inset: 0 auto 0 0;
+        pointer-events: none;
+        background: #8ef1d1;
+        transition:
+          transform 0.18s ease-out,
+          width 0.18s ease-out;
+      }
+      button {
+        position: relative;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../studio.html">← All studies</a
+      ><a href="../guides/hover.md">Read the guide</a>
+    </header>
+    <main>
+      <h1>Preview a filter</h1>
+      <p>
+        Hover or focus a choice. The blue underline tracks the applied filter
+        until you commit a new selection.
+      </p>
+      <section>
+        <div id="track">
+          <span id="ink"></span><button>All</button><button>Prints</button
+          ><button>Books</button>
+        </div>
+        <output id="result"></output>
+      </section>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const buttons = [...el("track").querySelectorAll("button")];
+      let current;
+      function preview(button) {
+        el("ink").style.transform = "translateX(" + button.offsetLeft + "px)";
+        el("ink").style.width = button.offsetWidth + "px";
+      }
+      function restore() {
+        preview(
+          buttons.includes(document.activeElement)
+            ? document.activeElement
+            : current,
+        );
+      }
+      function apply(button) {
+        current = button;
+        buttons.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === current)),
+        );
+        el("result").textContent = ["12 works", "7 prints", "5 books"][
+          buttons.indexOf(current)
+        ];
+        preview(current);
+      }
+      buttons.forEach((b) => {
+        b.onpointerenter = () => preview(b);
+        b.onfocus = () => preview(b);
+        b.onblur = () => preview(current);
+        b.onclick = () => apply(b);
+      });
+      el("track").onpointerleave = restore;
+      apply(buttons[0]);
+      new ResizeObserver(restore).observe(el("track"));
+      document.fonts.ready.then(restore);
+    </script>
+  </body>
+</html>

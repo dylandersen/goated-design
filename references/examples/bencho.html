@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mark a chapter · Goated Design</title>
+    <link rel="stylesheet" href="studies.css" />
+    <style>
+      #ticks {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        height: 32px;
+        margin-inline: 8px;
+      }
+      i {
+        width: 2px;
+        background: #878c95;
+      }
+      i.selected {
+        background: #0639c0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../studio.html">← All studies</a
+      ><a href="../guides/bencho.md">Read the guide</a>
+    </header>
+    <main>
+      <h1>Mark a chapter</h1>
+      <p>
+        Drag to preview a time, then release to commit. Try the arrow keys and
+        jump directly to chapter boundaries.
+      </p>
+      <section>
+        <output id="preview"></output>
+        <div id="ticks" aria-hidden="true"></div>
+        <input
+          type="range"
+          id="time"
+          min="0"
+          max="90"
+          value="0"
+          aria-label="Playback time"
+        />
+        <div class="row" id="chapters"></div>
+        <div id="saved" role="status"></div>
+      </section>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const chapters = [
+        [0, "Intro"],
+        [18, "Setup"],
+        [54, "Lighting"],
+        [76, "Print"],
+      ];
+      const input = el("time");
+      function preview() {
+        const t = +input.value;
+        const name = chapters.filter(([start]) => start <= t).at(-1)[1];
+        const label = t + " s · " + name;
+        input.setAttribute("aria-valuetext", label);
+        el("preview").textContent = label;
+        const unit = el("ticks").clientWidth / 90;
+        Array.from(el("ticks").children).forEach((mark, i) => {
+          const distance = Math.abs(i - t) * unit;
+          mark.style.height =
+            8 + 22 * Math.max(0, 1 - distance / 34) ** 2 + "px";
+          mark.classList.toggle("selected", i === t);
+        });
+      }
+      function commit() {
+        el("saved").textContent = "Committed at " + input.value + " s";
+      }
+      for (let i = 0; i <= 90; i++)
+        el("ticks").append(document.createElement("i"));
+      for (const [t, name] of chapters) {
+        const b = document.createElement("button");
+        b.textContent = name;
+        b.onclick = () => {
+          input.value = t;
+          preview();
+          commit();
+        };
+        el("chapters").append(b);
+      }
+      input.oninput = preview;
+      input.onchange = commit;
+      new ResizeObserver(preview).observe(el("ticks"));
+      preview();
+      commit();
+    </script>
+  </body>
+</html>

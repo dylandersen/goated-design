@@ -24,9 +24,25 @@ For a landing page, tell it what visitors should see first.
 
 ## Explore offline
 
-Open `references/studio.html` in your browser. Scrub through a poster series, compare room availability, or search 1,942 examples from nine libraries. The demos and search work offline. Example links open the publishers’ sites.
+Open `references/studio.html` in your browser. Try eleven interactive studies or search 1,942 examples from nine libraries. The demos and search work offline. Example links open the publishers’ sites.
 
 [Pattern book](references/patterns.md) · [Example catalog](references/catalog.tsv) · [Source guide](references/sources.md)
+
+Each guide includes design decisions, implementation details and failure cases. Open the HTML files locally to interact with the examples.
+
+| Local guide | Browser example |
+| --- | --- |
+| [Awesmos](references/guides/awesmos.md) | [Proof your print](references/examples/awesmos.html) |
+| [OrbUI](references/guides/orbui.md) | [Review a rename](references/examples/orbui.html) |
+| [Hover.dev](references/guides/hover.md) | [Preview a filter](references/examples/hover.html) |
+| [Paper Shaders](references/guides/paper.md) | [Place the light](references/examples/paper.html) |
+| [Bencho](references/guides/bencho.md) | [Mark a chapter](references/examples/bencho.html) |
+| [Transitions.dev](references/guides/transitions.md) | [Reverse a reveal](references/examples/transitions.html) |
+| [EvilCharts](references/guides/evilcharts.md) | [Hours or share?](references/examples/evilcharts.html) |
+| [BoardUI](references/guides/boardui.md) | [Assign the studio](references/examples/boardui.html) |
+| [Originkit](references/guides/originkit.md) | [Browse the edition](references/examples/originkit.html) |
+
+[Worked projects](references/projects.md) · [Shader atlas](references/guides/shader-atlas.md)
 
 ## Credits
 

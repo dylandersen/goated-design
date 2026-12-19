@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Proof your print · Goated Design</title>
+    <link rel="stylesheet" href="studies.css" />
+    <style>
+      .stage {
+        aspect-ratio: 1.5;
+        display: grid;
+        place-items: center;
+        background: #eae8df;
+        grid-template-columns: 100%;
+        grid-template-rows: 100%;
+      }
+      #crop {
+        height: 100%;
+        overflow: hidden;
+        position: relative;
+      }
+      .art {
+        position: absolute;
+        height: 100%;
+        aspect-ratio: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../studio.html">← All studies</a
+      ><a href="../guides/awesmos.md">Read the guide</a>
+    </header>
+    <main>
+      <h1>Proof your print</h1>
+      <p>
+        Change the frame, then move the crop. The artwork keeps its proportions
+        and the controls stay put.
+      </p>
+      <section>
+        <div class="stage">
+          <div id="crop"><div class="art"></div></div>
+        </div>
+        <div class="row">
+          <label
+            >Frame
+            <select id="ratio">
+              <option>Square</option>
+              <option>Portrait</option>
+              <option>Landscape</option>
+            </select></label
+          ><output id="label"></output>
+        </div>
+        <label
+          >Horizontal crop<input id="offset" type="range" value="50"
+        /></label>
+        <details>
+          <summary>What gets trimmed?</summary>
+          Only the sides. Landscape keeps the whole print.
+        </details>
+      </section>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      function draw() {
+        const w = [100, 75, 150][el("ratio").selectedIndex];
+        el("crop").style.width = w / 1.5 + "%";
+        el("offset").disabled = w === 150;
+        el("crop").firstElementChild.style.left =
+          ((w - 150) * el("offset").value) / w + "%";
+        el("label").textContent =
+          Math.round((100 * w) / 150) + "% of width retained";
+      }
+      el("ratio").onchange = el("offset").oninput = draw;
+      draw();
+    </script>
+  </body>
+</html>

@@ -246,11 +246,55 @@
           transform 0.12s;
       }
     }
+    .studies {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+      gap: 1px;
+      background: #302b21;
+      border: 1px solid;
+      margin-bottom: 32px;
+    }
+    .studies a {
+      display: grid;
+      background: #fffdf7;
+      padding: 15px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .studies a:is(:hover, :focus-visible) {
+      background: #a0f5d7;
+      color: #131312;
+    }
+    .studies small {
+      color: #003abe;
+      margin-bottom: 6px;
+    }
   </style>
   <header>
     <strong>Goated Design</strong><a href="patterns.md">Field notes</a>
   </header>
   <h1>Interaction studies</h1>
+  <div class="studies">
+    <a href="examples/awesmos.html"><small>Awesmos</small>Proof your print ↗</a>
+    <a href="examples/orbui.html"><small>OrbUI</small>Review a rename ↗</a>
+    <a href="examples/hover.html"><small>Hover.dev</small>Preview a filter ↗</a>
+    <a href="examples/paper.html"
+      ><small>Paper Shaders</small>Place the light ↗</a
+    >
+    <a href="examples/bencho.html"><small>Bencho</small>Mark a chapter ↗</a>
+    <a href="examples/transitions.html"
+      ><small>Transitions.dev</small>Reverse a reveal ↗</a
+    >
+    <a href="examples/evilcharts.html"
+      ><small>EvilCharts</small>Hours or share? ↗</a
+    >
+    <a href="examples/boardui.html"
+      ><small>BoardUI</small>Assign the studio ↗</a
+    >
+    <a href="examples/originkit.html"
+      ><small>Originkit</small>Browse the edition ↗</a
+    >
+  </div>
   <main>
     <section>
       <div class="row">

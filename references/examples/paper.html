@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Place the light · Goated Design</title>
+    <link rel="stylesheet" href="studies.css" />
+    <style>
+      #poster {
+        min-height: 270px;
+        display: flex;
+        align-items: end;
+        padding: 16px;
+        background: #1039a0;
+      }
+      #poster:not(.plain) {
+        background:
+          radial-gradient(circle, #061541 16%, transparent 18%) 0 0 /
+            var(--pitch) var(--pitch),
+          radial-gradient(
+            circle at var(--light) 35%,
+            #fff9ab,
+            #42e4bd 22%,
+            #174bbc 55%,
+            #060e35
+          );
+      }
+      strong {
+        background: #101619;
+        color: white;
+        padding: 0.15em 0.5em;
+        font: italic bold 2rem Georgia;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../studio.html">← All studies</a
+      ><a href="../guides/paper.md">Read the guide</a>
+    </header>
+    <main>
+      <h1>Place the light</h1>
+      <p>
+        Move a highlight and tune the print screen. Compare with the plain
+        background. This study uses CSS without a graphics runtime.
+      </p>
+      <section>
+        <div id="poster"><strong>Night swim</strong></div>
+        <label>Light position<input type="range" id="spot" value="68" /></label
+        ><label
+          >Dot spacing<input
+            type="range"
+            id="size"
+            min="3"
+            max="30"
+            value="8" /></label
+        ><button id="toggle" aria-pressed="false">Plain background</button>
+      </section>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      function paint() {
+        el("poster").style.setProperty("--light", el("spot").value + "%");
+        el("poster").style.setProperty("--pitch", el("size").value + "px");
+      }
+      el("size").oninput = el("spot").oninput = paint;
+      el("toggle").onclick = () => {
+        const plain = el("poster").classList.toggle("plain");
+        el("toggle").setAttribute("aria-pressed", String(plain));
+        el("size").disabled = el("spot").disabled = plain;
+      };
+      paint();
+    </script>
+  </body>
+</html>

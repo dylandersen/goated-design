@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hours or share? · Goated Design</title>
+    <link rel="stylesheet" href="studies.css" />
+    <style>
+      #chart {
+        display: grid;
+        gap: 20px;
+        font-variant-numeric: tabular-nums;
+      }
+      .track {
+        background: #edebe1;
+        margin-top: 5px;
+      }
+      .track div {
+        height: 14px;
+        background: #073dc1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../studio.html">← All studies</a
+      ><a href="../guides/evilcharts.md">Read the guide</a>
+    </header>
+    <main>
+      <h1>Hours or share?</h1>
+      <p>
+        Switch the unit. Notice which room leads and how the unknown reading
+        differs from a confirmed zero.
+      </p>
+      <section>
+        <label
+          >Rank by
+          <select id="unit">
+            <option>Free hours</option>
+            <option>Share available</option>
+          </select></label
+        ><output id="summary"></output>
+        <div id="chart"></div>
+        <small
+          >North, East and West reported. South is excluded from the
+          total.</small
+        >
+      </section>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const data = [
+        ["North", 6, 12],
+        ["East", 4, 5],
+        ["South", null, 10],
+        ["West", 0, 8],
+      ];
+      function render() {
+        const share = el("unit").selectedIndex === 1;
+        const score = ([, free, hours]) =>
+          free === null ? -1 : share ? free / hours : free;
+        const rows = [...data].sort((a, b) => score(b) - score(a));
+        const known = rows.filter((r) => r[1] !== null);
+        const free = known.reduce((sum, r) => sum + r[1], 0);
+        const hours = known.reduce((sum, r) => sum + r[2], 0);
+        el("summary").textContent =
+          rows[0][0] +
+          " leads · " +
+          free +
+          " of " +
+          hours +
+          " hours free (" +
+          Math.round((free / hours) * 100) +
+          "%)";
+        el("chart").replaceChildren();
+        for (const row of rows) {
+          const [name, n, total] = row;
+          const item = document.createElement("div");
+          item.textContent =
+            name +
+            " · " +
+            (n === null
+              ? "Unknown"
+              : n +
+                " of " +
+                total +
+                " h" +
+                (share ? " · " + Math.round(100 * score(row)) + "%" : ""));
+          if (n !== null) {
+            const track = document.createElement("div"),
+              bar = document.createElement("div");
+            track.className = "track";
+            bar.style.width = (100 * score(row)) / (share ? 1 : 12) + "%";
+            track.append(bar);
+            item.append(track);
+          }
+          el("chart").append(item);
+        }
+      }
+      el("unit").onchange = render;
+      render();
+    </script>
+  </body>
+</html>

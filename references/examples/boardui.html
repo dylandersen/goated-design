@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Assign the studio · Goated Design</title>
+    <link rel="stylesheet" href="studies.css" />
+    <style>
+      table {
+        border-collapse: collapse;
+        text-align: start;
+        font-variant-numeric: tabular-nums;
+      }
+      th {
+        text-align: start;
+      }
+      td {
+        border-top: 1px solid #bbb;
+        padding-block: 8px;
+      }
+      table button {
+        padding: 0.3em;
+        border: 0;
+        color: #0535ad;
+        text-decoration: underline;
+        background: none;
+      }
+      dialog::backdrop {
+        background: #07132988;
+      }
+      label {
+        max-width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../studio.html">← All studies</a
+      ><a href="../guides/boardui.md">Read the guide</a>
+    </header>
+    <main>
+      <h1>Assign the studio</h1>
+      <p>
+        Filter by room, sort the queue and open a job. Try a search with no
+        matches and recover without losing the sort.
+      </p>
+      <section>
+        <div class="row">
+          <label
+            >Room
+            <select id="room">
+              <option>All</option>
+              <option>East</option>
+              <option>North</option>
+            </select></label
+          ><label>Job <input type="search" id="query" /></label
+          ><button id="clear">Clear filters</button>
+        </div>
+        <output id="count"></output>
+        <table>
+          <thead>
+            <tr>
+              <th id="order" aria-sort="ascending">
+                <button id="sort">Time ↑</button>
+              </th>
+              <th>Job</th>
+              <th>Room</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <dialog aria-labelledby="title">
+          <h2 id="title"></h2>
+          <p id="info"></p>
+          <form method="dialog"><button>Close</button></form>
+        </dialog>
+      </section>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const jobs = [
+        ["09:00", "Maple", "East", "Bring a tripod"],
+        ["10:30", "Summit", "North", "Check lighting"],
+        ["13:00", "Noon", "East", "Collect proofs"],
+      ];
+      let asc = true;
+      function render() {
+        const rows = jobs.filter(
+          ([, job, room]) =>
+            (!el("room").selectedIndex || room === el("room").value) &&
+            job.toLowerCase().includes(el("query").value.toLowerCase().trim()),
+        );
+        if (!asc) rows.reverse();
+        el("count").textContent = rows.length
+          ? rows.length + " of " + jobs.length + " bookings"
+          : "No matches. Try clearing the filters.";
+        el("rows").replaceChildren();
+        for (const [time, job, room, note] of rows) {
+          const tr = el("rows").insertRow();
+          tr.insertCell().textContent = time;
+          const b = document.createElement("button");
+          b.textContent = job;
+          b.onclick = () => {
+            el("title").textContent = job;
+            el("info").textContent = [time, room, note].join(" · ");
+            document.querySelector("dialog").showModal();
+          };
+          tr.insertCell().append(b);
+          tr.insertCell().textContent = room;
+        }
+      }
+      el("room").onchange = el("query").oninput = render;
+      el("clear").onclick = () => {
+        el("query").value = "";
+        el("room").selectedIndex = 0;
+        render();
+      };
+      el("sort").onclick = () => {
+        asc = !asc;
+        el("sort").textContent = asc ? "Time ↑" : "Time ↓";
+        el("order").setAttribute("aria-sort", asc ? "ascending" : "descending");
+        render();
+      };
+      render();
+    </script>
+  </body>
+</html>

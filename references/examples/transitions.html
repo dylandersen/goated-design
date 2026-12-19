@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reverse a reveal · Goated Design</title>
+    <link rel="stylesheet" href="studies.css" />
+    <style>
+      #panel {
+        display: grid;
+        grid-template-rows: 1fr;
+        opacity: 1;
+        transition:
+          grid-template-rows 0.32s ease,
+          opacity 0.2s;
+      }
+      #panel[inert] {
+        grid-template-rows: 0fr;
+        opacity: 0;
+      }
+      #panel > div {
+        min-height: 0;
+        overflow: hidden;
+      }
+      fieldset {
+        margin: 6px;
+        display: grid;
+        gap: 10px;
+        min-width: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../studio.html">← All studies</a
+      ><a href="../guides/transitions.md">Read the guide</a>
+    </header>
+    <main>
+      <h1>Reverse a reveal</h1>
+      <p>
+        Open the print settings, then reverse halfway. Press Escape from inside
+        to return focus to the trigger.
+      </p>
+      <section>
+        <button id="trigger" aria-expanded="false" aria-controls="panel">
+          Print settings
+        </button>
+        <div id="panel" inert>
+          <div>
+            <fieldset>
+              <legend>Finish</legend>
+              <label><input type="radio" name="finish" checked /> Matte</label
+              ><label><input type="radio" name="finish" /> Satin</label
+              ><button id="close">Done</button>
+            </fieldset>
+          </div>
+        </div>
+        <strong>Next in queue · Coastline</strong>
+      </section>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const panel = el("panel"),
+        trigger = el("trigger");
+      function toggle(open) {
+        if (!open && panel.contains(document.activeElement)) trigger.focus();
+        trigger.setAttribute("aria-expanded", String(open));
+        panel.inert = !open;
+      }
+      trigger.onclick = () => toggle(panel.inert);
+      el("close").onclick = () => toggle(false);
+      document.onkeydown = (e) => {
+        if (e.key === "Escape") toggle(false);
+      };
+    </script>
+  </body>
+</html>
