@@ -1,0 +1,4 @@
+interface:
+  display_name: "Goated Design"
+  short_description: "Improve layouts and interactions with offline UI examples"
+  default_prompt: "Use $goated-design to improve the design of this screen and verify the changes."
